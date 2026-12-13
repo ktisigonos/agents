@@ -1,16 +1,17 @@
 # agents
 
-The rules for AI coding agents working on ktisigonos: what every repo shares in `AGENTS.md` and `general.md`, each language's in `languages/`, each project's in `projects/`.
+The rules for AI coding agents working on ktisigonos: what every repo shares in `AGENTS.md` and `general.md`, each language's in `languages/`; a repo's own rules stay in its `AGENTS.md`.
 
 ## Setup
 
-Clone this repo beside the others, into the workspace folder holding every ktisigonos repo, and copy its two entry files into that folder:
+Clone this repo into the folder holding every ktisigonos repo, then paste this in that folder:
 
 ```sh
-cp agents/workspace/CLAUDE.md agents/workspace/AGENTS.md .
+printf '# AGENTS.md\n\nThe rules for agents working here: @agents/AGENTS.md\n' > AGENTS.md
+printf '@AGENTS.md\n' > CLAUDE.md
 ```
 
-Start agents in the workspace folder. Claude Code reads `CLAUDE.md` from the folder it starts in and every folder above it, so it finds the rules from any repo too; agents reading `AGENTS.md` only up to the repo's root (Codex) find them only when started in the workspace folder.
+Start agents in that folder. Claude Code also reads it from any repo inside, as it reads `CLAUDE.md` in every folder above the one it starts in.
 
 The Zig language reference is generated, not committed: run `agents/languages/fetch-zig-docs.sh` with the pinned Zig on `PATH`.
 
